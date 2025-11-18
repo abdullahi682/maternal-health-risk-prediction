@@ -1,21 +1,28 @@
-from sklearn.ensemble import GradientBoostingClassifier
+from xgboost import XGBClassifier
 from sklearn.pipeline import Pipeline
-from function.transformers import FeatureEngineering, WoEEncoding, ColumnSelector
+from function.transformers import MaternalFeatureEngineering, WoEEncoding, ColumnSelector
 
 selected_columns = [
-    'Pregnancies', 'Glucose', 'BMI', 'PregnancyRatio',
-    'RiskScore', 'InsulinEfficiency', 'Glucose_BMI', 'BMI_Age',
-    'Glucose_woe', 'RiskScore_woe'
+    'Age', 'SystolicBP', 'DiastolicBP', 'BS', 'BodyTemp', 'HeartRate',
+    'AgeBSRatio', 'AgeSystolicRatio', 'AgeDiastolicRatio', 'AgeHeartRateRatio', 'AgeTempRatio',
+    'BSSystolicRatio', 'BSDiastolicRatio', 'BSHeartRateRatio', 'BSTempRatio',
+    'SystolicDiastolicRatio', 'SystolicHeartRateRatio', 'SystolicTempRatio',
+    'DiastolicHeartRateRatio', 'DiastolicTempRatio', 'HeartRateTempRatio',
+    'Age_BP_Product', 'Age_BS_Product', 'Age_Fever', 'Age_Hypertension', 'Age_Tachycardia',
+    'BP_Product', 'BS_HeartRate_Product', 'Temp_Anomaly'
 ]
 
 # Pipeline setup using GradientBoostingClassifier with a valid criterion.
 Model = Pipeline([
-    ('feature_engineering', FeatureEngineering()),
-    ('woe_encoding', WoEEncoding()),
+    ('feature_engineering', MaternalFeatureEngineering()),
     ('column_selector', ColumnSelector(selected_columns)),
-    ('model', GradientBoostingClassifier(
-         max_depth=6,
-         n_estimators=300,
-         criterion='friedman_mse',  # Valid for GradientBoostingClassifier.
-         random_state=42))
+    ('model', XGBClassifier(
+         max_depth=8,
+         n_estimators=500,
+         learning_rate=0.1,
+         subsample=0.8,
+         colsample_bytree=0.8,
+         random_state=42,
+         objective='multi:softmax',
+         num_class=3))
 ])

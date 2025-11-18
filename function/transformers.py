@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
 
 
-class FeatureEngineering(BaseEstimator, TransformerMixin):
+class MaternalFeatureEngineering(BaseEstimator, TransformerMixin):
     def __init__(self):
         self.epsilon = 1e-5
 
@@ -12,21 +12,42 @@ class FeatureEngineering(BaseEstimator, TransformerMixin):
 
     def transform(self, X):
         data = X.copy()
-        data['PregnancyRatio'] = data['Pregnancies'] / (data['Age'] + self.epsilon)
-        data['RiskScore'] = (0.5 * data['Glucose'] + 0.3 * data['BMI'] + 0.2 * data['Age'])
-        data['InsulinEfficiency'] = (data['Insulin'] + self.epsilon) / (data['Glucose'] + self.epsilon)
-        data['Glucose_BMI'] = (data['Glucose'] + self.epsilon) / (data['BMI'] + self.epsilon)
-        data['BMI_Age'] = data['BMI'] * data['Age']
+        # Ratios
+        data['AgeBSRatio'] = data['Age'] / (data['BS'] + self.epsilon)
+        data['AgeSystolicRatio'] = data['Age'] / (data['SystolicBP'] + self.epsilon)
+        data['AgeDiastolicRatio'] = data['Age'] / (data['DiastolicBP'] + self.epsilon)
+        data['AgeHeartRateRatio'] = data['Age'] / (data['HeartRate'] + self.epsilon)
+        data['AgeTempRatio'] = data['Age'] / (data['BodyTemp'] + self.epsilon)
+        data['BSSystolicRatio'] = data['BS'] / (data['SystolicBP'] + self.epsilon)
+        data['BSDiastolicRatio'] = data['BS'] / (data['DiastolicBP'] + self.epsilon)
+        data['BSHeartRateRatio'] = data['BS'] / (data['HeartRate'] + self.epsilon)
+        data['BSTempRatio'] = data['BS'] / (data['BodyTemp'] + self.epsilon)
+        data['SystolicDiastolicRatio'] = data['SystolicBP'] / (data['DiastolicBP'] + self.epsilon)
+        data['SystolicHeartRateRatio'] = data['SystolicBP'] / (data['HeartRate'] + self.epsilon)
+        data['SystolicTempRatio'] = data['SystolicBP'] / (data['BodyTemp'] + self.epsilon)
+        data['DiastolicHeartRateRatio'] = data['DiastolicBP'] / (data['HeartRate'] + self.epsilon)
+        data['DiastolicTempRatio'] = data['DiastolicBP'] / (data['BodyTemp'] + self.epsilon)
+        data['HeartRateTempRatio'] = data['HeartRate'] / (data['BodyTemp'] + self.epsilon)
+        # Products
+        data['Age_BP_Product'] = data['Age'] * (data['SystolicBP'] + data['DiastolicBP'])
+        data['Age_BS_Product'] = data['Age'] * data['BS']
+        # Anomalies
+        data['Age_Fever'] = (data['BodyTemp'] > 98.6).astype(int) * data['Age']
+        data['Age_Hypertension'] = (data['SystolicBP'] > 140).astype(int) * data['Age']
+        data['Age_Tachycardia'] = (data['HeartRate'] > 100).astype(int) * data['Age']
+        data['BP_Product'] = data['SystolicBP'] * data['DiastolicBP']
+        data['BS_HeartRate_Product'] = data['BS'] * data['HeartRate']
+        data['Temp_Anomaly'] = data['BodyTemp'] - 98.6
         return data
 
 
 class WoEEncoding(BaseEstimator, TransformerMixin):
     def __init__(self):
         self.feature_bins = {
-            'Pregnancies': [-np.inf, 1.7, 5.1, 8.5, np.inf],
-            'Glucose': [-np.inf, 90.6, 119.4, 159.2, np.inf],
-            'BMI': [-np.inf, 26.84, 38.26, np.inf],
-            'RiskScore': [-np.inf, 55.61, 77.51, 99.41, np.inf],
+            'Age': [-np.inf, 20, 30, 40, np.inf],
+            'SystolicBP': [-np.inf, 110, 130, 150, np.inf],
+            'BS': [-np.inf, 7, 10, 15, np.inf],
+            'BodyTemp': [-np.inf, 98, 99, 100, np.inf],
         }
         self.woe_mappings = {}
 

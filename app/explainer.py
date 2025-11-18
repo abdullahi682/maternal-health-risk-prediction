@@ -14,18 +14,16 @@ def app(input_data):
     # Compute SHAP values.
     shap_values = explainer.shap_values(sample_transformed)
     
-    # Determine if SHAP returned a list (one per class) or a single array.
+    # For multi-class, shap_values is (n_samples, n_features, n_classes)
+    # Use the shap values for the predicted class
+    predicted_class = model.predict(input_data)[0]
     if isinstance(shap_values, list):
-        if len(shap_values) > 1:
-            shap_values_for_sample = shap_values[1]
-            base_value = explainer.expected_value[1]
-        else:
-            shap_values_for_sample = shap_values[0]
-            base_value = explainer.expected_value
+        shap_values_for_sample = shap_values[predicted_class]
+        base_value = explainer.expected_value[predicted_class]
     else:
-        shap_values_for_sample = shap_values
-        base_value = explainer.expected_value
-    
+        shap_values_for_sample = shap_values[:, :, predicted_class]
+        base_value = explainer.expected_value[predicted_class]
+
     # For a single sample, extract the first row.
     shap_values_sample = shap_values_for_sample[0]
     
@@ -33,20 +31,23 @@ def app(input_data):
     def stream_data():
         lines = [
             # Label in green italic, then value on a new line, plus a blank line
-            f"<p style='color:green; font-style:italic;'>Pregnancies:</p>",
-            f"<p>{float(input_data.iloc[0]['Pregnancies'])}</p><br>",
-
-            f"<p style='color:green; font-style:italic;'>Glucose:</p>",
-            f"<p>{float(input_data.iloc[0]['Glucose'])}</p><br>",
-
-            f"<p style='color:green; font-style:italic;'>Insulin:</p>",
-            f"<p>{float(input_data.iloc[0]['Insulin'])}</p><br>",
-
-            f"<p style='color:green; font-style:italic;'>BMI:</p>",
-            f"<p>{float(input_data.iloc[0]['BMI'])}</p><br>",
-
             f"<p style='color:green; font-style:italic;'>Age:</p>",
-            f"<p>{float(input_data.iloc[0]['Age'])}</p><br>"
+            f"<p>{float(input_data.iloc[0]['Age'])}</p><br>",
+
+            f"<p style='color:green; font-style:italic;'>SystolicBP:</p>",
+            f"<p>{float(input_data.iloc[0]['SystolicBP'])}</p><br>",
+
+            f"<p style='color:green; font-style:italic;'>DiastolicBP:</p>",
+            f"<p>{float(input_data.iloc[0]['DiastolicBP'])}</p><br>",
+
+            f"<p style='color:green; font-style:italic;'>BS:</p>",
+            f"<p>{float(input_data.iloc[0]['BS'])}</p><br>",
+
+            f"<p style='color:green; font-style:italic;'>BodyTemp:</p>",
+            f"<p>{float(input_data.iloc[0]['BodyTemp'])}</p><br>",
+
+            f"<p style='color:green; font-style:italic;'>HeartRate:</p>",
+            f"<p>{float(input_data.iloc[0]['HeartRate'])}</p><br>"
         ]
         # Stream each segment with a slight delay
         for line in lines:
@@ -90,11 +91,11 @@ def app(input_data):
     
     # SHAP Force Plot
     if isinstance(shap_values, list):
-        force_shap_values = shap_values[1] if len(shap_values) > 1 else shap_values[0]
-        force_base_value = explainer.expected_value[1] if isinstance(explainer.expected_value, list) and len(explainer.expected_value) > 1 else explainer.expected_value
+        force_shap_values = shap_values[predicted_class]
+        force_base_value = explainer.expected_value[predicted_class]
     else:
-        force_shap_values = shap_values
-        force_base_value = explainer.expected_value
+        force_shap_values = shap_values[:, :, predicted_class]
+        force_base_value = explainer.expected_value[predicted_class]
     
     force_plot_html = shap.force_plot(
         base_value=force_base_value,

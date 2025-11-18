@@ -30,22 +30,22 @@ footer = """
     }
     </style>
     <div class="footer">
-        <p>Diabetes Prediction | Data Source: National Institute of Diabetes and Digestive and Kidney Diseases | © 2025 AbdullahiAhm <a href="https://github.com/AbdullahiAhm/Diabetes-Prediction-App.git" target="_blank">GitHub</a></p>
+        <p>Maternal Health Risk Prediction | Data Source: UCI Machine Learning Repository | © 2025 AbdullahiAhm <a href="https://github.com/AbdullahiAhm/Maternal-Health-Risk-Prediction.git" target="_blank">GitHub</a></p>
     </div>
     """
 
 
 head = """
-    <div style="text-align: 
-    center; 
-    font-size: 40px; 
-    font-weight: bold; 
+    <div style="text-align:
+    center;
+    font-size: 40px;
+    font-weight: bold;
     color: #2E86C1;
     margin-bottom: 20px;">
-        🌟 Diabetes Prediction App 🌟
+        🌟 Maternal Health Risk Prediction App 🌟
     </div>
     <div style="text-align: center; font-size: 18px; color: #5D6D7E; margin-bottom: 60px;">
-        Harness the power of machine learning to predict diabetes and provide insights!
+        Harness the power of machine learning to predict maternal health risks and provide insights!
     </div>
     """
 
@@ -62,47 +62,42 @@ border-radius: 5px; text-align: center;">
 """
 
 
-about_diabets = """
-## What is diabetes?
+about_maternal_health = """
+## What is Maternal Health Risk?
 
-**Diabetes** is a chronic health condition that affects how your body turns food into energy. It is characterized by high levels of glucose (sugar) in the blood, which occurs because the body either doesn’t produce enough insulin, doesn’t use insulin effectively, or both.
+**Maternal health** refers to the health of women during pregnancy, childbirth, and the postpartum period. Monitoring maternal health is crucial to prevent complications that can affect both the mother and the baby.
 
-### **Types of Diabetes**:
-1. **Type 1 Diabetes**:
-   - An autoimmune condition where the immune system attacks and destroys insulin-producing cells in the pancreas.
-   - Typically diagnosed in children and young adults.
-   - Requires daily insulin injections to manage blood sugar.
+### **Risk Levels**:
+1. **Low Risk**:
+   - Normal health indicators.
+   - Regular prenatal care recommended.
 
-2. **Type 2 Diabetes**:
-   - The body becomes resistant to insulin, or the pancreas doesn’t produce enough insulin.
-   - Often linked to lifestyle factors like obesity, physical inactivity, and poor diet, but genetics also play a role.
-   - Managed through lifestyle changes, medications, and sometimes insulin.
+2. **Mid Risk**:
+   - Moderate health concerns.
+   - May require additional monitoring or interventions.
 
-3. **Gestational Diabetes**:
-   - Occurs during pregnancy when the body cannot make enough insulin to support the increased demand.
-   - Usually resolves after childbirth, but it increases the risk of developing type 2 diabetes later in life.
+3. **High Risk**:
+   - Significant health risks.
+   - Immediate medical attention and specialized care needed.
 
-### **Symptoms of Diabetes**:
-- Frequent urination
-- Excessive thirst
-- Extreme hunger
-- Fatigue
-- Blurred vision
-- Slow-healing wounds
-- Unexplained weight loss (especially in type 1 diabetes)
+### **Key Indicators**:
+- Age
+- Systolic Blood Pressure
+- Diastolic Blood Pressure
+- Blood Sugar (BS)
+- Body Temperature
+- Heart Rate
 
-### **Complications of Untreated Diabetes**:
-- Heart disease
-- Kidney damage
-- Vision loss (diabetic retinopathy)
-- Nerve damage (diabetic neuropathy)
-- Increased risk of infections
+### **Importance of Monitoring**:
+- Early detection of risks can prevent complications.
+- Timely interventions improve outcomes for mother and child.
+- Regular check-ups and data-driven predictions aid healthcare providers.
 
 ### **Management**:
-- **Diet**: Eating a balanced diet, avoiding high-sugar foods.
-- **Exercise**: Regular physical activity to improve insulin sensitivity.
-- **Medications**: Insulin therapy or oral diabetes medications.
-- **Monitoring**: Regularly checking blood glucose levels.
+- **Prenatal Care**: Regular visits to healthcare providers.
+- **Lifestyle**: Balanced diet, exercise, and stress management.
+- **Medical Interventions**: As advised by doctors.
+- **Monitoring**: Use of predictive tools for risk assessment.
 """
 
 
